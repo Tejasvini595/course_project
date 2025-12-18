@@ -1,0 +1,2953 @@
+[2025-12-03 22:12:34] [NAME_SERVER] [INFO ] Name Server initialized on SS_PORT=8080, CLIENT_PORT=9090
+[2025-12-03 22:12:34] [NAME_SERVER] [INFO ] Replication system initialized
+[2025-12-03 22:12:34] [NAME_SERVER] [INFO ] ACL data loaded from disk (11 file ACLs)
+[2025-12-03 22:12:34] [NAME_SERVER] [INFO ] Cache maintenance thread started
+[2025-12-03 22:12:34] [NAME_SERVER] [INFO ] Name Server listening for Storage Servers on port 8080
+[2025-12-03 22:12:34] [NAME_SERVER] [INFO ] Name Server listening for Clients on port 9090
+[2025-12-03 22:14:45] [NAME_SERVER] [INFO ] New Storage Server connection from 172.21.185.180:49250 (fd=6)
+[2025-12-03 22:14:45] [NAME_SERVER] [INFO ] Registered new Storage Server: SS1 at 172.21.185.180:8081 (client_port=9081)
+[2025-12-03 22:14:45] [NAME_SERVER] [INFO ] Storage Server SS1 registered successfully
+[2025-12-03 22:14:45] [NAME_SERVER] [INFO ] Keeping connection alive for SS SS1
+[2025-12-03 22:15:14] [NAME_SERVER] [WARN ] SS 'SS1' appears to be down (missed 3 heartbeats)
+[2025-12-03 22:15:45] [NAME_SERVER] [INFO ] New Storage Server connection from 172.21.185.41:48864 (fd=8)
+[2025-12-03 22:15:45] [NAME_SERVER] [INFO ] Registered new Storage Server: SS2 at 172.21.185.41:8082 (client_port=9082)
+[2025-12-03 22:15:45] [NAME_SERVER] [INFO ] Storage Server SS2 registered successfully
+[2025-12-03 22:15:45] [NAME_SERVER] [INFO ] Keeping connection alive for SS SS2
+[2025-12-03 22:15:58] [NAME_SERVER] [INFO ] New client connection from 172.21.185.180:51812 (fd=7)
+[2025-12-03 22:16:02] [NAME_SERVER] [INFO ] Client 'A' registered from 172.21.185.180 (fd=7)
+[2025-12-03 22:16:25] [NAME_SERVER] [INFO ] New client connection from 172.21.185.180:39680 (fd=10)
+[2025-12-03 22:16:27] [NAME_SERVER] [INFO ] Client 'C' registered from 172.21.185.180 (fd=10)
+[2025-12-03 22:17:58] [NAME_SERVER] [INFO ] New Storage Server connection from 172.21.185.41:49404 (fd=9)
+[2025-12-03 22:17:58] [NAME_SERVER] [INFO ] Registered new Storage Server: SS3 at 172.21.185.41:8083 (client_port=9083)
+[2025-12-03 22:17:58] [NAME_SERVER] [INFO ] Storage Server SS3 registered successfully
+[2025-12-03 22:17:58] [NAME_SERVER] [INFO ] Keeping connection alive for SS SS3
+[2025-12-03 22:18:36] [NAME_SERVER] [INFO ] New client connection from 172.21.185.41:36540 (fd=11)
+[2025-12-03 22:18:39] [NAME_SERVER] [INFO ] Client 'B' registered from 172.21.185.41 (fd=11)
+[2025-12-03 22:56:56] [NAME_SERVER] [WARN ] SS SS1 connection lost
+[2025-12-03 22:57:09] [NAME_SERVER] [INFO ] New Storage Server connection from 172.21.185.180:54278 (fd=12)
+[2025-12-03 22:57:09] [NAME_SERVER] [INFO ] Storage Server SS1 reconnected
+[2025-12-03 22:57:09] [NAME_SERVER] [INFO ] Storage Server SS1 registered successfully
+[2025-12-03 22:57:09] [NAME_SERVER] [INFO ] Keeping connection alive for SS SS1
+[2025-12-03 22:59:13] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): CREATE_FILE for file 'a.txt'
+[2025-12-03 22:59:13] [NAME_SERVER] [DEBUG] Hash table: inserted file 'a.txt' at index 0
+[2025-12-03 22:59:13] [NAME_SERVER] [DEBUG] Trie: inserted file 'a.txt' at index 0
+[2025-12-03 22:59:13] [NAME_SERVER] [DEBUG] Cache insert: file 'a.txt' -> SS index 0
+[2025-12-03 22:59:13] [NAME_SERVER] [INFO ] CACHE INSERT file=a.txt ss_index=0 ss_id=SS1 owner=A
+[2025-12-03 22:59:13] [NAME_SERVER] [INFO ] Sent CREATE command to SS SS1 (172.21.185.180:9081), waiting for ACK...
+[2025-12-03 22:59:13] [NAME_SERVER] [DEBUG] recv() returned 19 bytes from SS SS1, errno=0 (Success)
+[2025-12-03 22:59:13] [NAME_SERVER] [DEBUG] Received ACK from SS SS1: 19 bytes
+[2025-12-03 22:59:13] [NAME_SERVER] [INFO ] File 'a.txt' created by 'A' on SS SS1 (172.21.185.180:9081)
+[2025-12-03 22:59:13] [NAME_SERVER] [INFO ] File 'a.txt' replicated to 2 storage servers
+[2025-12-03 23:00:57] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): WRITE_FILE for file 'a.txt'
+[2025-12-03 23:00:57] [NAME_SERVER] [DEBUG] Cache hit: file 'a.txt' -> SS index 0
+[2025-12-03 23:00:57] [NAME_SERVER] [INFO ] CACHE HIT file=a.txt ss_index=0 ss_id=SS1
+[2025-12-03 23:00:57] [NAME_SERVER] [DEBUG] Optimized search: cache hit for file 'a.txt' -> SS index 0
+[2025-12-03 23:00:57] [NAME_SERVER] [INFO ] Routing 'A' to SS SS1 (172.21.185.180:9081) for file 'a.txt' (required perm=2)
+[2025-12-03 23:01:19] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): READ_FILE for file 'a.txt'
+[2025-12-03 23:01:19] [NAME_SERVER] [DEBUG] Cache hit: file 'a.txt' -> SS index 0
+[2025-12-03 23:01:19] [NAME_SERVER] [INFO ] CACHE HIT file=a.txt ss_index=0 ss_id=SS1
+[2025-12-03 23:01:19] [NAME_SERVER] [DEBUG] Optimized search: cache hit for file 'a.txt' -> SS index 0
+[2025-12-03 23:01:19] [NAME_SERVER] [INFO ] Routing 'A' to SS SS1 (172.21.185.180:9081) for file 'a.txt' (required perm=1)
+[2025-12-03 23:01:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 2
+  Cache hits: 4 (200.0%)
+  Hash hits: 0 (0.0%)
+  Linear searches: 0
+  Average search time: 0.02 ms
+
+[2025-12-03 23:02:22] [NAME_SERVER] [INFO ] Request from 'B' (172.21.185.41, fd=11): WRITE_FILE for file 'a.txt'
+[2025-12-03 23:02:22] [NAME_SERVER] [DEBUG] Cache hit: file 'a.txt' -> SS index 0
+[2025-12-03 23:02:22] [NAME_SERVER] [INFO ] CACHE HIT file=a.txt ss_index=0 ss_id=SS1
+[2025-12-03 23:02:22] [NAME_SERVER] [DEBUG] Optimized search: cache hit for file 'a.txt' -> SS index 0
+[2025-12-03 23:02:22] [NAME_SERVER] [WARN ] Operation denied: B lacks required permission on a.txt
+[2025-12-03 23:02:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 3
+  Cache hits: 6 (200.0%)
+  Hash hits: 0 (0.0%)
+  Linear searches: 0
+  Average search time: 0.03 ms
+
+[2025-12-03 23:02:47] [NAME_SERVER] [INFO ] Request from 'B' (172.21.185.41, fd=11): UNKNOWN for file 'a.txt'
+[2025-12-03 23:02:47] [NAME_SERVER] [INFO ] User B requested access to 'a.txt'
+[2025-12-03 23:02:58] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): UNKNOWN for file ''
+[2025-12-03 23:02:58] [NAME_SERVER] [INFO ] Listed access requests for user A
+[2025-12-03 23:03:16] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): UNKNOWN for file 'a.txt'
+[2025-12-03 23:03:16] [NAME_SERVER] [DEBUG] ACL data saved to disk (12 file ACLs)
+[2025-12-03 23:03:16] [NAME_SERVER] [INFO ] Access granted: A -> B for file a.txt (perm=1)
+[2025-12-03 23:03:16] [NAME_SERVER] [INFO ] Owner A approved access for B to 'a.txt'
+[2025-12-03 23:03:30] [NAME_SERVER] [INFO ] Request from 'B' (172.21.185.41, fd=11): WRITE_FILE for file 'a.txt'
+[2025-12-03 23:03:30] [NAME_SERVER] [DEBUG] Cache hit: file 'a.txt' -> SS index 0
+[2025-12-03 23:03:30] [NAME_SERVER] [INFO ] CACHE HIT file=a.txt ss_index=0 ss_id=SS1
+[2025-12-03 23:03:30] [NAME_SERVER] [DEBUG] Optimized search: cache hit for file 'a.txt' -> SS index 0
+[2025-12-03 23:03:30] [NAME_SERVER] [WARN ] Operation denied: B lacks required permission on a.txt
+[2025-12-03 23:03:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 4
+  Cache hits: 8 (200.0%)
+  Hash hits: 0 (0.0%)
+  Linear searches: 0
+  Average search time: 0.03 ms
+
+[2025-12-03 23:04:07] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): ADDACCESS for file 'a.txt'
+[2025-12-03 23:04:07] [NAME_SERVER] [DEBUG] ACL data saved to disk (12 file ACLs)
+[2025-12-03 23:04:07] [NAME_SERVER] [INFO ] Access granted: A -> B for file a.txt (perm=3)
+[2025-12-03 23:04:18] [NAME_SERVER] [INFO ] Request from 'B' (172.21.185.41, fd=11): WRITE_FILE for file 'a.txt'
+[2025-12-03 23:04:18] [NAME_SERVER] [DEBUG] Cache entry expired for file 'a.txt'
+[2025-12-03 23:04:18] [NAME_SERVER] [INFO ] CACHE MISS file=a.txt
+[2025-12-03 23:04:18] [NAME_SERVER] [DEBUG] Cache insert: file 'a.txt' -> SS index 0
+[2025-12-03 23:04:18] [NAME_SERVER] [INFO ] CACHE INSERT file=a.txt ss_index=0 ss_id=SS1 owner=A
+[2025-12-03 23:04:18] [NAME_SERVER] [DEBUG] Optimized search: hash hit for file 'a.txt' -> SS index 0
+[2025-12-03 23:04:18] [NAME_SERVER] [INFO ] Routing 'B' to SS SS1 (172.21.185.180:9081) for file 'a.txt' (required perm=2)
+[2025-12-03 23:04:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 5
+  Cache hits: 8 (160.0%)
+  Hash hits: 1 (20.0%)
+  Linear searches: 0
+  Average search time: 0.03 ms
+
+[2025-12-03 23:04:47] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): REMACCESS for file 'a.txt'
+[2025-12-03 23:04:47] [NAME_SERVER] [DEBUG] ACL data saved to disk (12 file ACLs)
+[2025-12-03 23:04:47] [NAME_SERVER] [INFO ] Access removed: B from file a.txt
+[2025-12-03 23:05:02] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): UNDO_FILE for file 'a.txt'
+[2025-12-03 23:05:02] [NAME_SERVER] [INFO ] File a.txt undo by A completed successfully
+[2025-12-03 23:05:08] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): READ_FILE for file 'a.txt'
+[2025-12-03 23:05:08] [NAME_SERVER] [DEBUG] Cache hit: file 'a.txt' -> SS index 0
+[2025-12-03 23:05:08] [NAME_SERVER] [INFO ] CACHE HIT file=a.txt ss_index=0 ss_id=SS1
+[2025-12-03 23:05:08] [NAME_SERVER] [DEBUG] Optimized search: cache hit for file 'a.txt' -> SS index 0
+[2025-12-03 23:05:08] [NAME_SERVER] [INFO ] Routing 'A' to SS SS1 (172.21.185.180:9081) for file 'a.txt' (required perm=1)
+[2025-12-03 23:05:19] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): VIEW_FILES for file ''
+[2025-12-03 23:05:19] [NAME_SERVER] [INFO ] View files by A (flags: a)
+[2025-12-03 23:05:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 6
+  Cache hits: 10 (166.7%)
+  Hash hits: 1 (16.7%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-03 23:05:48] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): STREAM_FILE for file 'a.txt'
+[2025-12-03 23:05:48] [NAME_SERVER] [DEBUG] Cache hit: file 'a.txt' -> SS index 0
+[2025-12-03 23:05:48] [NAME_SERVER] [INFO ] CACHE HIT file=a.txt ss_index=0 ss_id=SS1
+[2025-12-03 23:05:48] [NAME_SERVER] [DEBUG] Optimized search: cache hit for file 'a.txt' -> SS index 0
+[2025-12-03 23:05:48] [NAME_SERVER] [INFO ] Routing 'A' to SS SS1 (172.21.185.180:9081) for file 'a.txt' (required perm=1)
+[2025-12-03 23:06:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 7
+  Cache hits: 12 (171.4%)
+  Hash hits: 1 (14.3%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-03 23:07:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 7
+  Cache hits: 12 (171.4%)
+  Hash hits: 1 (14.3%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-03 23:07:45] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): UNKNOWN for file 'a.txt'
+[2025-12-03 23:07:45] [NAME_SERVER] [DEBUG] Hash table: inserted file 'a.txt.checkpoint_v1' at index 1
+[2025-12-03 23:07:45] [NAME_SERVER] [DEBUG] Trie: inserted file 'a.txt.checkpoint_v1' at index 1
+[2025-12-03 23:07:45] [NAME_SERVER] [DEBUG] Cache insert: file 'a.txt.checkpoint_v1' -> SS index 0
+[2025-12-03 23:07:45] [NAME_SERVER] [INFO ] CACHE INSERT file=a.txt.checkpoint_v1 ss_index=0 ss_id=SS1 owner=A
+[2025-12-03 23:07:45] [NAME_SERVER] [INFO ] Checkpoint 'v1' created for file 'a.txt' by user 'A'
+[2025-12-03 23:07:51] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): WRITE_FILE for file 'a.txt'
+[2025-12-03 23:07:51] [NAME_SERVER] [DEBUG] Cache hit: file 'a.txt' -> SS index 0
+[2025-12-03 23:07:51] [NAME_SERVER] [INFO ] CACHE HIT file=a.txt ss_index=0 ss_id=SS1
+[2025-12-03 23:07:51] [NAME_SERVER] [DEBUG] Optimized search: cache hit for file 'a.txt' -> SS index 0
+[2025-12-03 23:07:51] [NAME_SERVER] [INFO ] Routing 'A' to SS SS1 (172.21.185.180:9081) for file 'a.txt' (required perm=2)
+[2025-12-03 23:08:05] [NAME_SERVER] [INFO ] Request from 'A' (172.21.185.180, fd=7): UNKNOWN for file 'a.txt'
+[2025-12-03 23:08:05] [NAME_SERVER] [DEBUG] Hash table: inserted file 'a.txt.checkpoint_v2' at index 2
+[2025-12-03 23:08:05] [NAME_SERVER] [DEBUG] Trie: inserted file 'a.txt.checkpoint_v2' at index 2
+[2025-12-03 23:08:05] [NAME_SERVER] [DEBUG] Cache insert: file 'a.txt.checkpoint_v2' -> SS index 0
+[2025-12-03 23:08:05] [NAME_SERVER] [INFO ] CACHE INSERT file=a.txt.checkpoint_v2 ss_index=0 ss_id=SS1 owner=A
+[2025-12-03 23:08:05] [NAME_SERVER] [INFO ] Checkpoint 'v2' created for file 'a.txt' by user 'A'
+[2025-12-03 23:08:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-03 23:09:39] [NAME_SERVER] [DEBUG] Cleaned up 1 expired cache entries
+[2025-12-03 23:09:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-03 23:10:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-03 23:11:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-03 23:12:39] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-03 23:12:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-03 23:13:39] [NAME_SERVER] [DEBUG] Cleaned up 2 expired cache entries
+[2025-12-03 23:13:39] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:49:48] [NAME_SERVER] [WARN ] SS SS1 connection lost
+[2025-12-04 00:50:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:51:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:52:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:53:02] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 00:53:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:54:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:55:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:56:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:57:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:58:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 00:59:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:00:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:01:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:02:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:03:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:04:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:05:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:05:08] [NAME_SERVER] [WARN ] SS SS2 connection lost
+[2025-12-04 01:05:18] [NAME_SERVER] [WARN ] SS SS3 connection lost
+[2025-12-04 01:06:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:07:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:08:02] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 01:08:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:09:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:10:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:11:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:12:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:13:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:14:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:15:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:16:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:17:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:18:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:19:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:20:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:21:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:22:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:23:02] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 01:23:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:24:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:25:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 01:26:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:21:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:22:02] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 16:22:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:23:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:24:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:25:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:26:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:27:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:28:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:29:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:30:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:31:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:32:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:33:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:34:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:35:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:36:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:37:02] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 16:37:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:38:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:39:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:40:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:41:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:42:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:43:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:44:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:45:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:46:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:47:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:48:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:49:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:50:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:51:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:52:02] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 16:52:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:53:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:54:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:55:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:56:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:57:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:58:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 16:59:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:00:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:01:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:02:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:03:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:04:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:05:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:06:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:07:02] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 17:07:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:08:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:09:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:10:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:11:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:12:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:13:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:14:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:15:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:16:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:17:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:18:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 17:19:02] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:04:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:05:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:06:24] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 19:06:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:07:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:08:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:09:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:10:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:11:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:12:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:13:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:14:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:15:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:16:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:17:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:18:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:19:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:20:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:21:24] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 19:21:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:22:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:23:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:24:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:25:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:26:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:27:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:28:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:29:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:30:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:31:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:32:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:33:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:34:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:35:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:36:24] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 19:36:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:37:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:38:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:39:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:40:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:41:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:42:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:43:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:44:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:45:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:46:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:47:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:48:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:49:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:50:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:51:24] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 19:51:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:52:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:53:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:54:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:55:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:56:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:57:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:58:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 19:59:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:00:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:01:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:02:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:03:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:04:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:05:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:06:24] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 20:06:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:07:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:08:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:09:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:10:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:11:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:12:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:13:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:14:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:15:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:16:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:17:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:18:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:19:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:20:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:21:24] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 20:21:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:22:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:23:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:24:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:25:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:26:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:27:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:28:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:29:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:30:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:31:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:32:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:33:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:34:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:35:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:36:24] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-04 20:36:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:37:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:38:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:39:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:40:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:41:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-04 20:42:24] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:35:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:36:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:37:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:38:56] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 08:38:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:39:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:40:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:41:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:42:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:43:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:44:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:45:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:46:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:47:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:48:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:49:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:50:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:51:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:52:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:53:56] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 08:53:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:54:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:55:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:56:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:57:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:58:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 08:59:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 09:00:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 09:01:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 09:02:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 09:03:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 09:04:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 09:05:56] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:39:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:40:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:41:34] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 10:41:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:42:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:43:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:44:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:45:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:46:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:47:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:48:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:49:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:50:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:51:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:52:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:53:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:54:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:55:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:56:34] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 10:56:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 10:57:34] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:09:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:10:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:11:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:12:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 11:12:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:13:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:14:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:15:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:16:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:17:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:18:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:19:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:20:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:21:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:22:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:23:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:24:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:25:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:26:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:27:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 11:27:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:28:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:29:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:30:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:31:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:32:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:33:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:34:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:35:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:36:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:37:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:38:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:39:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:40:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:41:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:42:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 11:42:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:43:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:44:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:45:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:46:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:47:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:48:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:49:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:50:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:51:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:52:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:53:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:54:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:55:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:56:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:57:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 11:57:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:58:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 11:59:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:00:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:01:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:02:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:03:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:04:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:05:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:06:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:07:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:08:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:09:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:10:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:11:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:12:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 12:12:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:13:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:14:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:15:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:16:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:17:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:18:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:19:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:20:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:21:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:22:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:23:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:24:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:25:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:26:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:27:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 12:27:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:28:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:29:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:30:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:31:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:32:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:33:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:34:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:35:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:36:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:37:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:38:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:39:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:40:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:41:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:42:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 12:42:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:43:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:44:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:45:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:46:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:47:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:48:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:49:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:50:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:51:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:52:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:53:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:54:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:55:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:56:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:57:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 12:57:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:58:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 12:59:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:00:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:01:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:02:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:03:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:04:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:05:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:06:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:07:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:08:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:09:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:10:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:11:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:12:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 13:12:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:13:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:14:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:15:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:16:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:17:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:18:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:19:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:20:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:21:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:22:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:23:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:24:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:25:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:26:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:27:20] [NAME_SERVER] [INFO ] Syncing replicas for file 'a.txt'
+[2025-12-05 13:27:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:28:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:29:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:30:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+
+[2025-12-05 13:31:20] [NAME_SERVER] [DEBUG] Search Performance Statistics:
+  Total searches: 8
+  Cache hits: 14 (175.0%)
+  Hash hits: 1 (12.5%)
+  Linear searches: 0
+  Average search time: 0.04 ms
+

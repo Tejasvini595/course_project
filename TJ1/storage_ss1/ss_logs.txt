@@ -1,0 +1,190 @@
+[2025-12-03 22:14:45] [SS1] [INFO ] Storage Server SS1 initialized at 172.21.185.180:8081 (client_port=9081)
+[2025-12-03 22:14:45] [SS1] [DEBUG] Received 30 bytes from NM
+[2025-12-03 22:14:45] [SS1] [DEBUG] Response from NM: 50|0|||Registration successful
+[2025-12-03 22:14:45] [SS1] [DEBUG] Deserialized response type: 50
+[2025-12-03 22:14:45] [SS1] [INFO ] Successfully registered with Name Server
+[2025-12-03 22:14:45] [SS1] [DEBUG] Starting client connection handler thread for port 9081
+[2025-12-03 22:14:45] [SS1] [DEBUG] Created client socket fd=5
+[2025-12-03 22:14:45] [SS1] [DEBUG] Attempting to bind to 0.0.0.0:9081
+[2025-12-03 22:14:45] [SS1] [DEBUG] Successfully bound to port 9081
+[2025-12-03 22:14:45] [SS1] [INFO ] âœ“ Storage Server listening for clients on port 9081
+[2025-12-03 22:56:36] [SS1] [ERROR] Error reading from Name Server: Interrupted system call
+[2025-12-03 22:56:36] [SS1] [ERROR] Name Server connection lost. Storage Server cannot operate without Name Server.
+[2025-12-03 22:56:36] [SS1] [ERROR] Shutting down...
+[2025-12-03 22:57:09] [SS1] [INFO ] Storage Server SS1 initialized at 172.21.185.180:8081 (client_port=9081)
+[2025-12-03 22:57:09] [SS1] [DEBUG] Received 30 bytes from NM
+[2025-12-03 22:57:09] [SS1] [DEBUG] Response from NM: 50|0|||Registration successful
+[2025-12-03 22:57:09] [SS1] [DEBUG] Deserialized response type: 50
+[2025-12-03 22:57:09] [SS1] [INFO ] Successfully registered with Name Server
+[2025-12-03 22:57:09] [SS1] [DEBUG] Starting client connection handler thread for port 9081
+[2025-12-03 22:57:09] [SS1] [DEBUG] Created client socket fd=5
+[2025-12-03 22:57:09] [SS1] [DEBUG] Attempting to bind to 0.0.0.0:9081
+[2025-12-03 22:57:09] [SS1] [DEBUG] Successfully bound to port 9081
+[2025-12-03 22:57:09] [SS1] [INFO ] âœ“ Storage Server listening for clients on port 9081
+[2025-12-03 22:59:13] [SS1] [INFO ] Command from NM: SS_CREATE for file 'a.txt'
+[2025-12-03 22:59:13] [SS1] [INFO ] SS SS1: CREATE request for file 'a.txt' by 'A'
+[2025-12-03 22:59:13] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 22:59:13] [SS1] [DEBUG] Saved file 'a.txt' to disk
+[2025-12-03 22:59:13] [SS1] [INFO ] Created file 'a.txt' for owner 'A'
+[2025-12-03 22:59:13] [SS1] [INFO ] SS SS1: File 'a.txt' created successfully
+[2025-12-03 22:59:13] [SS1] [DEBUG] Sent response to NM: 19 bytes (type=SS_ACK)
+[2025-12-03 23:00:57] [SS1] [INFO ] Client connected from 172.21.185.180:45576 (fd=6)
+[2025-12-03 23:00:57] [SS1] [INFO ] [CLIENT 172.21.185.180:45576 fd=6] Connection established, starting request handler
+[2025-12-03 23:00:57] [SS1] [DEBUG] [CLIENT fd=6] Processing client requests
+[2025-12-03 23:01:04] [SS1] [INFO ] Client request: CLIENT_WRITE for file 'a.txt'
+[2025-12-03 23:01:04] [SS1] [DEBUG] Created backup for file 'a.txt'
+[2025-12-03 23:01:04] [SS1] [INFO ] WRITE to file 'a.txt' sentence 0 word_index 0 content='hello'
+[2025-12-03 23:01:04] [SS1] [DEBUG] [CLIENT fd=6] WRITE request: file='a.txt', sentence=0, word=0, count=1
+[2025-12-03 23:01:04] [SS1] [INFO ] [CLIENT fd=6] LOCK ACQUIRED: Sentence 0 of file 'a.txt' (lock will be held until ETIRW)
+[2025-12-03 23:01:04] [SS1] [INFO ] [CLIENT fd=6] SHADOW BUFFER created for sentence 0 of file 'a.txt' (copied 0 words from live data)
+[2025-12-03 23:01:04] [SS1] [INFO ] Wrote 1 words to shadow buffer of sentence 0 in file 'a.txt' (client 6)
+[2025-12-03 23:01:04] [SS1] [DEBUG] WRITE completed successfully
+[2025-12-03 23:01:04] [SS1] [DEBUG] Sent WRITE response (10 bytes, type=SS_ACK)
+[2025-12-03 23:01:11] [SS1] [INFO ] Client request: STOP_PACKET for file 'a.txt'
+[2025-12-03 23:01:11] [SS1] [INFO ] Committing write to file 'a.txt'
+[2025-12-03 23:01:11] [SS1] [INFO ] [CLIENT fd=6] ETIRW COMMIT starting for file 'a.txt'
+[2025-12-03 23:01:11] [SS1] [INFO ] [CLIENT fd=6] COMMITTING sentence 0: 1 words (shadow â†’ live)
+[2025-12-03 23:01:11] [SS1] [INFO ] [CLIENT fd=6] LOCK RELEASED: Sentence 0 of file 'a.txt'
+[2025-12-03 23:01:11] [SS1] [DEBUG] [CLIENT fd=6] Reparsing file 'a.txt' (no active locks)
+[2025-12-03 23:01:11] [SS1] [DEBUG] Reparsing file: full_text = 'hello'
+[2025-12-03 23:01:11] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:01:11] [SS1] [DEBUG] Saved file 'a.txt' to disk
+[2025-12-03 23:01:11] [SS1] [INFO ] [CLIENT fd=6] ETIRW COMMIT completed for file 'a.txt' (1 sentences committed, saved to disk: SUCCESS)
+[2025-12-03 23:01:11] [SS1] [DEBUG] [CLIENT fd=6] Rolling back any uncommitted changes
+[2025-12-03 23:01:11] [SS1] [INFO ] [CLIENT fd=6] ROLLBACK starting: Discarding uncommitted changes due to disconnect
+[2025-12-03 23:01:11] [SS1] [INFO ] [CLIENT fd=6] ROLLBACK complete: 0 sentences rolled back
+[2025-12-03 23:01:11] [SS1] [INFO ] [CLIENT °é‰21.185.180:45576 fd=6] Connection closed
+[2025-12-03 23:01:19] [SS1] [INFO ] Client connected from 172.21.185.180:35136 (fd=7)
+[2025-12-03 23:01:19] [SS1] [INFO ] [CLIENT 172.21.185.180:35136 fd=7] Connection established, starting request handler
+[2025-12-03 23:01:19] [SS1] [DEBUG] [CLIENT fd=7] Processing client requests
+[2025-12-03 23:01:19] [SS1] [INFO ] Client request: CLIENT_READ for file 'a.txt'
+[2025-12-03 23:01:19] [SS1] [INFO ] [CLIENT fd=7] READ request for file 'a.txt'
+[2025-12-03 23:01:19] [SS1] [DEBUG] READ request for file 'a.txt' (currently have 1 files)
+[2025-12-03 23:01:19] [SS1] [DEBUG]   Checking file[0]: 'a.txt'
+[2025-12-03 23:01:19] [SS1] [DEBUG]   âœ“ Found file 'a.txt' at index 0
+[2025-12-03 23:01:19] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:01:19] [SS1] [DEBUG] Serialized file 'a.txt': 5 bytes
+[2025-12-03 23:01:19] [SS1] [DEBUG] [CLIENT fd=7] READ success: 5 bytes returned
+[2025-12-03 23:01:19] [SS1] [DEBUG] [CLIENT fd=7] Rolling back any uncommitted changes
+[2025-12-03 23:01:19] [SS1] [INFO ] [CLIENT fd=7] ROLLBACK starting: Discarding uncommitted changes due to disconnect
+[2025-12-03 23:01:19] [SS1] [INFO ] [CLIENT fd=7] ROLLBACK complete: 0 sentences rolled back
+[2025-12-03 23:01:19] [SS1] [INFO ] [CLIENT °é‰21.185.180:35136 fd=7] Connection closed
+[2025-12-03 23:04:18] [SS1] [INFO ] Client connected from 172.21.185.41:35000 (fd=6)
+[2025-12-03 23:04:18] [SS1] [INFO ] [CLIENT 172.21.185.41:35000 fd=6] Connection established, starting request handler
+[2025-12-03 23:04:18] [SS1] [DEBUG] [CLIENT fd=6] Processing client requests
+[2025-12-03 23:04:21] [SS1] [INFO ] Client request: CLIENT_WRITE for file 'a.txt'
+[2025-12-03 23:04:21] [SS1] [DEBUG] Created backup for file 'a.txt'
+[2025-12-03 23:04:21] [SS1] [INFO ] WRITE to file 'a.txt' sentence 0 word_index 0 content='vdsv'
+[2025-12-03 23:04:21] [SS1] [DEBUG] [CLIENT fd=6] WRITE request: file='a.txt', sentence=0, word=0, count=1
+[2025-12-03 23:04:21] [SS1] [INFO ] [CLIENT fd=6] LOCK ACQUIRED: Sentence 0 of file 'a.txt' (lock will be held until ETIRW)
+[2025-12-03 23:04:21] [SS1] [INFO ] [CLIENT fd=6] SHADOW BUFFER created for sentence 0 of file 'a.txt' (copied 1 words from live data)
+[2025-12-03 23:04:21] [SS1] [INFO ] Wrote 1 words to shadow buffer of sentence 0 in file 'a.txt' (client 6)
+[2025-12-03 23:04:21] [SS1] [DEBUG] WRITE completed successfully
+[2025-12-03 23:04:21] [SS1] [DEBUG] Sent WRITE response (10 bytes, type=SS_ACK)
+[2025-12-03 23:04:25] [SS1] [INFO ] Client request: STOP_PACKET for file 'a.txt'
+[2025-12-03 23:04:25] [SS1] [INFO ] Committing write to file 'a.txt'
+[2025-12-03 23:04:25] [SS1] [INFO ] [CLIENT fd=6] ETIRW COMMIT starting for file 'a.txt'
+[2025-12-03 23:04:25] [SS1] [INFO ] [CLIENT fd=6] COMMITTING sentence 0: 2 words (shadow â†’ live)
+[2025-12-03 23:04:25] [SS1] [INFO ] [CLIENT fd=6] LOCK RELEASED: Sentence 0 of file 'a.txt'
+[2025-12-03 23:04:25] [SS1] [DEBUG] [CLIENT fd=6] Reparsing file 'a.txt' (no active locks)
+[2025-12-03 23:04:25] [SS1] [DEBUG] Reparsing file: full_text = 'vdsv hello'
+[2025-12-03 23:04:25] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:04:25] [SS1] [DEBUG] Saved file 'a.txt' to disk
+[2025-12-03 23:04:25] [SS1] [INFO ] [CLIENT fd=6] ETIRW COMMIT completed for file 'a.txt' (1 sentences committed, saved to disk: SUCCESS)
+[2025-12-03 23:04:25] [SS1] [DEBUG] [CLIENT fd=6] Rolling back any uncommitted changes
+[2025-12-03 23:04:25] [SS1] [INFO ] [CLIENT fd=6] ROLLBACK starting: Discarding uncommitted changes due to disconnect
+[2025-12-03 23:04:25] [SS1] [INFO ] [CLIENT fd=6] ROLLBACK complete: 0 sentences rolled back
+[2025-12-03 23:04:25] [SS1] [INFO ] [CLIENT °é‰21.185.41:35000 fd=6] Connection closed
+[2025-12-03 23:05:02] [SS1] [INFO ] Command from NM: UNKNOWN for file 'a.txt'
+[2025-12-03 23:05:02] [SS1] [INFO ] SS SS1: UNDO request for file 'a.txt' by 'A'
+[2025-12-03 23:05:02] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:05:02] [SS1] [DEBUG] Saved file 'a.txt' to disk
+[2025-12-03 23:05:02] [SS1] [DEBUG] Cleared backup for file 'a.txt' after undo
+[2025-12-03 23:05:02] [SS1] [INFO ] Undid last change to file 'a.txt'
+[2025-12-03 23:05:02] [SS1] [INFO ] SS SS1: File 'a.txt' undo completed
+[2025-12-03 23:05:02] [SS1] [DEBUG] Sent response to NM: 23 bytes (type=SUCCESS)
+[2025-12-03 23:05:08] [SS1] [INFO ] Client connected from 172.21.185.180:46692 (fd=7)
+[2025-12-03 23:05:08] [SS1] [INFO ] [CLIENT 172.21.185.180:46692 fd=7] Connection established, starting request handler
+[2025-12-03 23:05:08] [SS1] [DEBUG] [CLIENT fd=7] Processing client requests
+[2025-12-03 23:05:08] [SS1] [INFO ] Client request: CLIENT_READ for file 'a.txt'
+[2025-12-03 23:05:08] [SS1] [INFO ] [CLIENT fd=7] READ request for file 'a.txt'
+[2025-12-03 23:05:08] [SS1] [DEBUG] READ request for file 'a.txt' (currently have 1 files)
+[2025-12-03 23:05:08] [SS1] [DEBUG]   Checking file[0]: 'a.txt'
+[2025-12-03 23:05:08] [SS1] [DEBUG]   âœ“ Found file 'a.txt' at index 0
+[2025-12-03 23:05:08] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:05:08] [SS1] [DEBUG] Serialized file 'a.txt': 5 bytes
+[2025-12-03 23:05:08] [SS1] [DEBUG] [CLIENT fd=7] READ success: 5 bytes returned
+[2025-12-03 23:05:08] [SS1] [DEBUG] [CLIENT fd=7] Rolling back any uncommitted changes
+[2025-12-03 23:05:08] [SS1] [INFO ] [CLIENT fd=7] ROLLBACK starting: Discarding uncommitted changes due to disconnect
+[2025-12-03 23:05:08] [SS1] [INFO ] [CLIENT fd=7] ROLLBACK complete: 0 sentences rolled back
+[2025-12-03 23:05:08] [SS1] [INFO ] [CLIENT °é‰21.185.180:46692 fd=7] Connection closed
+[2025-12-03 23:05:48] [SS1] [INFO ] Client connected from 172.21.185.180:42092 (fd=6)
+[2025-12-03 23:05:48] [SS1] [INFO ] [CLIENT 172.21.185.180:42092 fd=6] Connection established, starting request handler
+[2025-12-03 23:05:48] [SS1] [DEBUG] [CLIENT fd=6] Processing client requests
+[2025-12-03 23:05:48] [SS1] [INFO ] Client request: CLIENT_STREAM for file 'a.txt'
+[2025-12-03 23:05:48] [SS1] [INFO ] [CLIENT fd=6] STREAM request for file 'a.txt'
+[2025-12-03 23:05:48] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:05:48] [SS1] [INFO ] Completed streaming file 'a.txt'
+[2025-12-03 23:05:48] [SS1] [DEBUG] [CLIENT fd=6] Rolling back any uncommitted changes
+[2025-12-03 23:05:48] [SS1] [INFO ] [CLIENT fd=6] ROLLBACK starting: Discarding uncommitted changes due to disconnect
+[2025-12-03 23:05:48] [SS1] [INFO ] [CLIENT fd=6] ROLLBACK complete: 0 sentences rolled back
+[2025-12-03 23:05:48] [SS1] [INFO ] [CLIENT °é‰21.185.180:42092 fd=6] Connection closed
+[2025-12-03 23:07:45] [SS1] [INFO ] Command from NM: SS_CREATE for file 'a.txt.checkpoint_v1'
+[2025-12-03 23:07:45] [SS1] [INFO ] SS SS1: CREATE request for file 'a.txt.checkpoint_v1' by 'A'
+[2025-12-03 23:07:45] [SS1] [INFO ] SS SS1: Creating checkpoint 'v1' for file 'a.txt'
+[2025-12-03 23:07:45] [SS1] [DEBUG] READ request for file 'a.txt' (currently have 1 files)
+[2025-12-03 23:07:45] [SS1] [DEBUG]   Checking file[0]: 'a.txt'
+[2025-12-03 23:07:45] [SS1] [DEBUG]   âœ“ Found file 'a.txt' at index 0
+[2025-12-03 23:07:45] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:07:45] [SS1] [DEBUG] Serialized file 'a.txt': 5 bytes
+[2025-12-03 23:07:45] [SS1] [DEBUG] Saved metadata for file 'a.txt.checkpoint_v1'
+[2025-12-03 23:07:45] [SS1] [DEBUG] Saved file 'a.txt.checkpoint_v1' to disk
+[2025-12-03 23:07:45] [SS1] [INFO ] Created file 'a.txt.checkpoint_v1' for owner 'A'
+[2025-12-03 23:07:45] [SS1] [DEBUG] Saved metadata for file 'a.txt.checkpoint_v1'
+[2025-12-03 23:07:45] [SS1] [DEBUG] Saved file 'a.txt.checkpoint_v1' to disk
+[2025-12-03 23:07:45] [SS1] [INFO ] SS SS1: Checkpoint 'v1' created
+[2025-12-03 23:07:45] [SS1] [DEBUG] Sent response to NM: 38 bytes (type=SS_ACK)
+[2025-12-03 23:07:51] [SS1] [INFO ] Client connected from 172.21.185.180:47988 (fd=7)
+[2025-12-03 23:07:51] [SS1] [INFO ] [CLIENT 172.21.185.180:47988 fd=7] Connection established, starting request handler
+[2025-12-03 23:07:51] [SS1] [DEBUG] [CLIENT fd=7] Processing client requests
+[2025-12-03 23:07:55] [SS1] [INFO ] Client request: CLIENT_WRITE for file 'a.txt'
+[2025-12-03 23:07:55] [SS1] [DEBUG] Created backup for file 'a.txt'
+[2025-12-03 23:07:55] [SS1] [INFO ] WRITE to file 'a.txt' sentence 0 word_index 0 content='whyy'
+[2025-12-03 23:07:55] [SS1] [DEBUG] [CLIENT fd=7] WRITE request: file='a.txt', sentence=0, word=0, count=1
+[2025-12-03 23:07:55] [SS1] [INFO ] [CLIENT fd=7] LOCK ACQUIRED: Sentence 0 of file 'a.txt' (lock will be held until ETIRW)
+[2025-12-03 23:07:55] [SS1] [INFO ] [CLIENT fd=7] SHADOW BUFFER created for sentence 0 of file 'a.txt' (copied 1 words from live data)
+[2025-12-03 23:07:55] [SS1] [INFO ] Wrote 1 words to shadow buffer of sentence 0 in file 'a.txt' (client 7)
+[2025-12-03 23:07:55] [SS1] [DEBUG] WRITE completed successfully
+[2025-12-03 23:07:55] [SS1] [DEBUG] Sent WRITE response (10 bytes, type=SS_ACK)
+[2025-12-03 23:07:59] [SS1] [INFO ] Client request: STOP_PACKET for file 'a.txt'
+[2025-12-03 23:07:59] [SS1] [INFO ] Committing write to file 'a.txt'
+[2025-12-03 23:07:59] [SS1] [INFO ] [CLIENT fd=7] ETIRW COMMIT starting for file 'a.txt'
+[2025-12-03 23:07:59] [SS1] [INFO ] [CLIENT fd=7] COMMITTING sentence 0: 2 words (shadow â†’ live)
+[2025-12-03 23:07:59] [SS1] [INFO ] [CLIENT fd=7] LOCK RELEASED: Sentence 0 of file 'a.txt'
+[2025-12-03 23:07:59] [SS1] [DEBUG] [CLIENT fd=7] Reparsing file 'a.txt' (no active locks)
+[2025-12-03 23:07:59] [SS1] [DEBUG] Reparsing file: full_text = 'whyy hello'
+[2025-12-03 23:07:59] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:07:59] [SS1] [DEBUG] Saved file 'a.txt' to disk
+[2025-12-03 23:07:59] [SS1] [INFO ] [CLIENT fd=7] ETIRW COMMIT completed for file 'a.txt' (1 sentences committed, saved to disk: SUCCESS)
+[2025-12-03 23:07:59] [SS1] [DEBUG] [CLIENT fd=7] Rolling back any uncommitted changes
+[2025-12-03 23:07:59] [SS1] [INFO ] [CLIENT fd=7] ROLLBACK starting: Discarding uncommitted changes due to disconnect
+[2025-12-03 23:07:59] [SS1] [INFO ] [CLIENT fd=7] ROLLBACK complete: 0 sentences rolled back
+[2025-12-03 23:07:59] [SS1] [INFO ] [CLIENT °é‰21.185.180:47988 fd=7] Connection closed
+[2025-12-03 23:08:05] [SS1] [INFO ] Command from NM: SS_CREATE for file 'a.txt.checkpoint_v2'
+[2025-12-03 23:08:05] [SS1] [INFO ] SS SS1: CREATE request for file 'a.txt.checkpoint_v2' by 'A'
+[2025-12-03 23:08:05] [SS1] [INFO ] SS SS1: Creating checkpoint 'v2' for file 'a.txt'
+[2025-12-03 23:08:05] [SS1] [DEBUG] READ request for file 'a.txt' (currently have 2 files)
+[2025-12-03 23:08:05] [SS1] [DEBUG]   Checking file[0]: 'a.txt'
+[2025-12-03 23:08:05] [SS1] [DEBUG]   âœ“ Found file 'a.txt' at index 0
+[2025-12-03 23:08:05] [SS1] [DEBUG] Saved metadata for file 'a.txt'
+[2025-12-03 23:08:05] [SS1] [DEBUG] Serialized file 'a.txt': 10 bytes
+[2025-12-03 23:08:05] [SS1] [DEBUG] Saved metadata for file 'a.txt.checkpoint_v2'
+[2025-12-03 23:08:05] [SS1] [DEBUG] Saved file 'a.txt.checkpoint_v2' to disk
+[2025-12-03 23:08:05] [SS1] [INFO ] Created file 'a.txt.checkpoint_v2' for owner 'A'
+[2025-12-03 23:08:05] [SS1] [DEBUG] Saved metadata for file 'a.txt.checkpoint_v2'
+[2025-12-03 23:08:05] [SS1] [DEBUG] Saved file 'a.txt.checkpoint_v2' to disk
+[2025-12-03 23:08:05] [SS1] [INFO ] SS SS1: Checkpoint 'v2' created
+[2025-12-03 23:08:05] [SS1] [DEBUG] Sent response to NM: 38 bytes (type=SS_ACK)
+[2025-12-04 00:49:28] [SS1] [ERROR] Error reading from Name Server: Interrupted system call
+[2025-12-04 00:49:28] [SS1] [ERROR] Name Server connection lost. Storage Server cannot operate without Name Server.
+[2025-12-04 00:49:28] [SS1] [ERROR] Shutting down...

@@ -88,7 +88,7 @@ int connect_to_nm(StorageServer *ss, const char *nm_ip, int nm_port) {
     }
     
     struct sockaddr_in nm_addr;
-    nm_addr.sin_family = AF_INET;   
+    nm_addr.sin_family = AF_INET;
     nm_addr.sin_port = htons(nm_port);
     
     if (inet_pton(AF_INET, nm_ip, &nm_addr.sin_addr) <= 0) {
@@ -921,8 +921,7 @@ void handle_client_request(StorageServer *ss, int client_socket) {
 }
 
 
-int create_file(StorageServer *ss, const char *filename, const char *owner) 
-{
+int create_file(StorageServer *ss, const char *filename, const char *owner) {
     pthread_mutex_lock(&ss->files_mutex);
     
     // Check if file already exists

@@ -94,10 +94,8 @@ int register_with_nm(Client *client, const char *username) {
     
     buffer[bytes_read] = '\0';
     Message response;
-    if (deserialize_message(buffer, &response) == 0) 
-    {
-        if (response.header.type == MSG_SUCCESS) 
-        {
+    if (deserialize_message(buffer, &response) == 0) {
+        if (response.header.type == MSG_SUCCESS) {
             printf("%s\n\n", response.data);
             return 0;
         }
@@ -1237,8 +1235,7 @@ void run_interactive_mode(Client *client) {
     
     print_help();
     
-    while (1) 
-    {
+    while (1) {
         printf(COLOR_BOLD COLOR_BLUE "%s" COLOR_YELLOW "@" COLOR_CYAN "docs++" COLOR_MAGENTA "> " COLOR_RESET, client->username);
         if (fgets(input, sizeof(input), stdin) == NULL) {
             break;
@@ -1247,21 +1244,18 @@ void run_interactive_mode(Client *client) {
         // Remove newline
         input[strcspn(input, "\n")] = 0;
         
-        if (strlen(input) == 0) 
-        {
+        if (strlen(input) == 0) {
             continue;
         }
         
         parse_command(input, command, arg1, arg2, arg3);
         
         // Convert command to uppercase
-        for (int i = 0; command[i]; i++) 
-        {
+        for (int i = 0; command[i]; i++) {
             command[i] = toupper(command[i]);
         }
         
-        if (strcmp(command, "EXIT") == 0 || strcmp(command, "QUIT") == 0) 
-        {
+        if (strcmp(command, "EXIT") == 0 || strcmp(command, "QUIT") == 0) {
             printf("\n");
             printf(COLOR_BOLD COLOR_MAGENTA "╔══════════════════════════════════════════════════════════════════════╗\n" COLOR_RESET);
             printf(COLOR_BOLD COLOR_MAGENTA "║                                                                      ║\n" COLOR_RESET);

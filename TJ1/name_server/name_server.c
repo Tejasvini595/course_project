@@ -50,8 +50,7 @@ void init_name_server(NameServer *ns, int ss_port, int client_port) {
     memset(ns->ss_health, 0, sizeof(ns->ss_health));
     
     // Initialize SS health monitoring
-    for (int i = 0; i < MAX_STORAGE_SERVERS; i++) 
-    {
+    for (int i = 0; i < MAX_STORAGE_SERVERS; i++) {
         ns->ss_health[i].status = SS_FAILED;  // Start as failed until connection
         ns->ss_health[i].last_heartbeat = 0;
         ns->ss_health[i].consecutive_failures = 0;
@@ -318,59 +317,59 @@ void* handle_ss_client(void *arg) {
     return NULL;
 }
 
-    int register_storage_server(NameServer *ns, int socket_fd, const SSRegisterInfo *info) {
-        pthread_mutex_lock(&ns->ss_mutex);
-        
-        if (ns->ss_count >= MAX_STORAGE_SERVERS) {
-            pthread_mutex_unlock(&ns->ss_mutex);
-            log_message(LOG_ERROR, "Maximum storage servers reached");
-            return -1;
-        }
-        
-        // Check if SS already exists
-        for (int i = 0; i < ns->ss_count; i++) {
-            if (strcmp(ns->storage_servers[i].ss_id, info->ss_id) == 0) {
-                // CRITICAL: Check if this is a reconnection or duplicate ID
-                if (ns->storage_servers[i].socket_fd != socket_fd && 
-                    ns->storage_servers[i].is_active == 1) {
-                    // Different socket but SS is active = DUPLICATE ID from different server!
-                    pthread_mutex_unlock(&ns->ss_mutex);
-                    log_message(LOG_ERROR, "DUPLICATE SS_ID '%s' detected! A server with this ID is already active. "
-                            "Each storage server must have a unique ID.", info->ss_id);
-                    return -1;
-                }
-                
-                // Same ID, updating connection (reconnection scenario)
-                ns->storage_servers[i].socket_fd = socket_fd;
-                ns->storage_servers[i].is_active = 1;
-                safe_strncpy(ns->storage_servers[i].ip, info->ip, sizeof(ns->storage_servers[i].ip));
-                ns->storage_servers[i].nm_port = info->nm_port;
-                ns->storage_servers[i].client_port = info->client_port;
-                pthread_mutex_unlock(&ns->ss_mutex);
-                log_message(LOG_INFO, "Storage Server %s reconnected", info->ss_id);
-                return 0;
-            }
-        }
-        
-        // Add new SS
-        StorageServerInfo *ss = &ns->storage_servers[ns->ss_count];
-        safe_strncpy(ss->ss_id, info->ss_id, sizeof(ss->ss_id));
-        safe_strncpy(ss->ip, info->ip, sizeof(ss->ip));
-        ss->nm_port = info->nm_port;
-        ss->client_port = info->client_port;
-        ss->socket_fd = socket_fd;
-        ss->is_active = 1;
-        ss->file_count = 0;
-        
-        ns->ss_count++;
-        
+int register_storage_server(NameServer *ns, int socket_fd, const SSRegisterInfo *info) {
+    pthread_mutex_lock(&ns->ss_mutex);
+    
+    if (ns->ss_count >= MAX_STORAGE_SERVERS) {
         pthread_mutex_unlock(&ns->ss_mutex);
-        
-        log_message(LOG_INFO, "Registered new Storage Server: %s at %s:%d (client_port=%d)", 
-                    info->ss_id, info->ip, info->nm_port, info->client_port);
-        
-        return 0;
+        log_message(LOG_ERROR, "Maximum storage servers reached");
+        return -1;
     }
+    
+    // Check if SS already exists
+    for (int i = 0; i < ns->ss_count; i++) {
+        if (strcmp(ns->storage_servers[i].ss_id, info->ss_id) == 0) {
+            // CRITICAL: Check if this is a reconnection or duplicate ID
+            if (ns->storage_servers[i].socket_fd != socket_fd && 
+                ns->storage_servers[i].is_active == 1) {
+                // Different socket but SS is active = DUPLICATE ID from different server!
+                pthread_mutex_unlock(&ns->ss_mutex);
+                log_message(LOG_ERROR, "DUPLICATE SS_ID '%s' detected! A server with this ID is already active. "
+                           "Each storage server must have a unique ID.", info->ss_id);
+                return -1;
+            }
+            
+            // Same ID, updating connection (reconnection scenario)
+            ns->storage_servers[i].socket_fd = socket_fd;
+            ns->storage_servers[i].is_active = 1;
+            safe_strncpy(ns->storage_servers[i].ip, info->ip, sizeof(ns->storage_servers[i].ip));
+            ns->storage_servers[i].nm_port = info->nm_port;
+            ns->storage_servers[i].client_port = info->client_port;
+            pthread_mutex_unlock(&ns->ss_mutex);
+            log_message(LOG_INFO, "Storage Server %s reconnected", info->ss_id);
+            return 0;
+        }
+    }
+    
+    // Add new SS
+    StorageServerInfo *ss = &ns->storage_servers[ns->ss_count];
+    safe_strncpy(ss->ss_id, info->ss_id, sizeof(ss->ss_id));
+    safe_strncpy(ss->ip, info->ip, sizeof(ss->ip));
+    ss->nm_port = info->nm_port;
+    ss->client_port = info->client_port;
+    ss->socket_fd = socket_fd;
+    ss->is_active = 1;
+    ss->file_count = 0;
+    
+    ns->ss_count++;
+    
+    pthread_mutex_unlock(&ns->ss_mutex);
+    
+    log_message(LOG_INFO, "Registered new Storage Server: %s at %s:%d (client_port=%d)", 
+                info->ss_id, info->ip, info->nm_port, info->client_port);
+    
+    return 0;
+}
 
 
 
